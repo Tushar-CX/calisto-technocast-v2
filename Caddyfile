@@ -1,0 +1,11 @@
+:{$PORT:80} {
+    root * /app
+
+    encode zstd gzip
+
+    # The .htaccess file is not used by Caddy, so explicitly protect private config.
+    @private path /includes/config.php /includes/phpmailer/*
+    respond @private 404
+
+    php_server
+}

@@ -1,0 +1,26 @@
+CALISTO TECHNOCAST - VERCEL PHP DEPLOYMENT
+
+Files added for deployment:
+- Dockerfile.vercel: builds the PHP 8.4 + FrankenPHP container for Vercel.
+- Caddyfile: serves this project and executes PHP files.
+- .dockerignore: excludes local/development files from the container build.
+
+DEPLOY
+1. Keep these three files in the same root folder as index.php.
+2. Commit and push the complete project to GitHub, or deploy this folder with Vercel CLI.
+3. Import the repository in Vercel, keeping the project Root Directory set to the folder containing index.php and Dockerfile.vercel.
+4. Vercel should detect Dockerfile.vercel and use its Container runtime. If you are linking an existing Vercel project, set its Framework Preset to Container (or run: vercel project update --framework container --yes).
+5. Deploy with: vercel deploy --prod
+
+LOCAL TEST (requires Docker Desktop)
+  docker build -f Dockerfile.vercel -t calisto-technocast .
+  docker run --rm -p 8080:80 calisto-technocast
+Then open http://localhost:8080.
+
+IMPORTANT - CONTACT FORM
+The existing includes/config.php still contains placeholder recipient, SMTP, and reCAPTCHA values. Replace these with your real settings before expecting contact-form submissions to work. Do not publish real SMTP passwords or reCAPTCHA secret keys in a public Git repository. Configure secrets securely for production and update the PHP configuration to read them from environment variables.
+
+NOTES
+- Existing PHP pages, CSS, JavaScript, images, and PHPMailer files are preserved.
+- Caddy does not read Apache .htaccess files. The supplied Caddyfile handles the document root and explicitly blocks direct requests to includes/config.php and the bundled PHPMailer source files.
+- Vercel Container deployments run as functions/containers and local container files are not persistent storage. This site currently has no database or user-upload storage configured.
